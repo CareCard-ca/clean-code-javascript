@@ -77,7 +77,7 @@ The `pkg-*` directories are reusable CareCard packages. Shared API response, err
 - For API responses and errors, use the standardized `@carecard/common-util` behavior where possible: `requestContext`, `sendResponse`, `createError`, `notFound404`, `appErrorHandler`, error throw helpers, case converters, and `ApiErrorType`.
 - Do not create or maintain duplicated common response/error helpers inside each `ms-*` service. If a reusable capability is missing, add it to the correct `pkg-*` package and update callers.
 - Keep service-local response code limited to service-specific mapping or wiring.
-- Preserve the standard response shape expected by the dashboard: `success`, `status`, `statusCode`, `code`, `message`, `data`, `error`, `details`, and `meta`.
+- Preserve the standard response shape expected by clients: `success`, `status`, `statusCode`, `code`, `message`, `data`, `error`, `details`, and `meta`.
 - Include request/correlation context where available through `requestId`, `traceId`, and `meta`.
 - Error responses must be safe for users and useful for debugging without exposing secrets, tokens, credentials, stack traces, or sensitive personal data.
 - Map validation, authentication, authorization, not-found, conflict, bad input, file, and unexpected failures to distinct machine-readable codes.
