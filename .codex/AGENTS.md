@@ -10,7 +10,7 @@ must not change the rules for this repository.
 
 ## Embedded Workspace Instructions
 
-These instructions apply to the whole workspace. The workspace is a collection of independent repositories, not one monorepo. Treat each `ms-*`, `pkg-*`, and `app-dashboard` directory as its own project with its own package scripts, Git status, and test commands.
+These instructions apply to the whole workspace. The workspace is a collection of independent repositories, not one monorepo. Treat each `ms-*`, `pkg-*`, and `app-*` directory as its own project with its own package scripts, Git status, and test commands.
 
 ### Non-Negotiable Instructions
 
@@ -41,7 +41,7 @@ These instructions apply to the whole workspace. The workspace is a collection o
 
 ### Repo Workflow
 
-- Work from the specific project directory you are changing, such as `ms-auth`, `ms-contact-us`, `ms-institutions`, `pkg-common-util`, or `app-dashboard`.
+- Work from the specific project directory you are changing.
 - Check local status inside the affected project before editing. These directories are independent Git repositories.
 - Do not revert or overwrite changes you did not make.
 - Do not amend existing commits unless the user explicitly asks for an amend. If hooks, formatting, validation, docs, skills, or follow-up review create additional changes after a commit already exists, make a new commit instead.
@@ -104,24 +104,19 @@ The `pkg-*` directories are reusable CareCard packages. Shared API response, err
   - JavaScript `ms-*`: usually Mocha, Supertest, `test/index.test.js`, and Docker-backed Postgres scripts.
   - TypeScript `ms-*`: usually Jest and `tests/index.test.ts`.
   - `pkg-*`: Mocha plus TypeScript type tests where present.
-  - `app-dashboard`: Vitest, React Testing Library, mock API tests, and Selenium for end-to-end flows.
+  - Frontend applications: use the project’s component, API and browser test suites.
 - For database tests, use existing seed, migration, rollback, and cleanup patterns. Keep tests isolated and make cleanup reliable even after failures.
 - Add tests for API success responses, validation errors, auth/authz errors, JWT errors, not-found/conflict cases, and unexpected error handling when those paths change.
 - For frontend changes, test validation, transforms, query/mutation wrappers, components, and user-visible flows at the narrowest practical level first.
 - If any test or repository check fails, fix the issue and rerun the failing command. Only finalize with failing checks when the failure is unrelated to the change or blocked by environment constraints, and document that explicitly.
 
-### Dashboard Frontend
+### Authenticated Frontends
 
-`app-dashboard` is a Next.js App Router TypeScript app using MUI, React Query, `next-intl`, and shared CareCard utilities. It consumes `ms-auth`, `ms-institutions`, `ms-contact-us`, and `ms-user-profiles` through service modules.
-
-- Keep backend URL definitions centralized in `src/services/api.routes.ts`.
-- Keep fetch behavior centralized in `src/services/common/api`, especially `appFetch`, `api.client`, and `parseApiResponse`.
-- Services should return typed app/domain objects or typed form states, not raw fetch responses.
-- Keep validation in `*.validation.ts`, API calls in `*.queries.ts` or mutation helpers, mapping in `*.transform.ts`, and orchestration in `*.service.ts`.
-- Preserve the standardized `ApiResponse` parsing behavior for both current backend responses and legacy/non-standard responses.
-- Do not expose JWTs, session contents, or sensitive backend details in client components or logs.
-- Respect `basePath: '/secure'`, server actions, middleware session renewal, mock API mode, and existing i18n message patterns.
-- Use existing MUI and app component patterns. Do not introduce a new UI framework.
+- Keep backend routes, API clients and response parsing in the application's
+  existing service modules.
+- Preserve each application's base path, session renewal and localization.
+- Keep sensitive session data out of client components and logs.
+- Use existing components and theme conventions.
 
 ### Dependency And Version Guidance
 

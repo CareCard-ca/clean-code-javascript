@@ -231,8 +231,8 @@ existing TypeScript style.
   `test/index.test.js`, and Docker-backed PostgreSQL scripts.
 - TypeScript `ms-*` services usually use Jest and `tests/index.test.ts`.
 - `pkg-*` packages usually use Mocha plus TypeScript type tests where present.
-- `app-dashboard` uses Vitest, React Testing Library, mock API tests, and
-  Selenium for end-to-end flows.
+- For frontend applications, use the existing component, API and browser
+  test suites.
 - For database tests, use existing seed, migration, rollback, and cleanup
   patterns.
 - In database `rls_logic.test.js` files, assert RLS logic only by calling
@@ -247,48 +247,17 @@ existing TypeScript style.
   command. Only finalize with failing checks when the failure is unrelated or
   blocked by environment constraints, and document that explicitly.
 
-## Dashboard Frontend
+## Authenticated Frontends
 
-`app-dashboard` is a Next.js App Router TypeScript app using MUI, React Query,
-`next-intl`, and shared CareCard utilities. It consumes `ms-auth`,
-`ms-institutions`, `ms-contact-us`, and `ms-user-profiles` through service
-modules.
-
-- Keep backend URL definitions centralized in `src/services/api.routes.ts`.
-- Keep fetch behavior centralized in `src/services/common/api`, especially
-  `appFetch`, `api.client`, and `parseApiResponse`.
-- Services should return typed app/domain objects or typed form states, not raw
-  fetch responses.
-- Keep validation in `*.validation.ts`, API calls in `*.queries.ts` or mutation
-  helpers, mapping in `*.transform.ts`, and orchestration in `*.service.ts`.
-- Preserve standardized `ApiResponse` parsing for current backend responses and
-  legacy/non-standard responses.
-- Do not expose JWTs, session contents, or sensitive backend details in client
-  components or logs.
-- Respect `basePath: '/secure'`, server actions, middleware session renewal,
-  mock API mode, and existing i18n message patterns.
-- Use existing MUI and app component patterns. Do not introduce a new UI
-  framework.
-
-Dashboard service and test conventions:
-
-- When reconciling dashboard profile address and phone-number behavior,
-  preserve current development behavior unless the task explicitly changes it.
-- Service/API snackbar behavior is centralized in
-  `src/hooks/useServiceSnackbar.hooks.ts`.
-- Query error snackbars delegate shared message normalization through
-  `src/hooks/useErrorSnackbar.hooks.ts`.
-- Profile, settings, notifications, institutions, and user authorization UI
-  prefer service snackbar helpers for user-friendly fallback errors, technical
-  error filtering, mutation result handling, and duplicate error suppression.
-- `tests/app/dashboard/profile/page.test.tsx` keeps dynamic profile children
-  inert in the shell-level page test to avoid async imports resolving after
-  Vitest tears down jsdom in CI.
+- Keep backend routes, API clients and response parsing in the application's
+  existing service modules.
+- Preserve each application's base path, session renewal and localization.
+- Keep sensitive session data out of client components and logs.
+- Use existing components and theme conventions.
 
 ## Public Website Frontends
 
-The `app-website-*` repositories are public Next.js App Router websites, not
-the authenticated dashboard.
+The `app-website-*` repositories are public Next.js App Router websites.
 
 - Keep route files in `src/app` thin and compose sections from
   `src/components`.
